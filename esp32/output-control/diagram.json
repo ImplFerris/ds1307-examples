@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "author": "impl Ferris (https://github.com/implferris)",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -9.6,
+      "left": -110.36,
+      "attrs": { "builder": "rust-nostd-esp" }
+    },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 4.2, "left": 105.7, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:22", "rtc1:SCL", "blue", [ "h67.2", "v9.8" ] ],
+    [ "esp:21", "rtc1:SDA", "green", [ "h86.4", "v-28.8", "h67.2" ] ]
+  ],
+  "serialMonitor": { "display": "terminal", "convertEol": true },
+  "dependencies": {}
+}
